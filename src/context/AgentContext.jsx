@@ -69,9 +69,12 @@ export const AgentProvider = ({ children }) => {
       },
       fallbackEnabled: true,
       trades: [],
-      winRate: template.backtestWinRate,
-      avgProfitPerTrade: template.avgProfitPerTrade,
-      riskScore: template.riskScore
+      winRate: template.backtestWinRate || 75,
+      avgProfitPerTrade: template.avgProfitPerTrade || 2.5,
+      riskScore: template.riskScore || 50,
+      isCrewAI: template.type === 'crewai',
+      vistaraAgentId: template.vistaraAgentId || null,
+      features: template.features || []
     };
 
     setAgents(prev => [...prev, newAgent]);
