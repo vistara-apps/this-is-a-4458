@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Bot, TrendingUp, Shield, Zap, DollarSign, AlertTriangle, Play, Pause, Square, Wallet } from 'lucide-react';
+import { Bot, TrendingUp, Shield, Zap, DollarSign, AlertTriangle, Play, Pause, Square, Wallet, FileText, Users } from 'lucide-react';
 import AgentTemplates from './components/AgentTemplates';
 import Dashboard from './components/Dashboard';
 import ProfitVault from './components/ProfitVault';
+import DocumentationMonitor from './components/DocumentationMonitor';
+import CrewAIAgents from './components/CrewAIAgents';
 import { AgentProvider } from './context/AgentContext';
 
 function App() {
@@ -11,7 +13,9 @@ function App() {
 
   const tabs = [
     { id: 'templates', label: 'Agent Templates', icon: Bot },
+    { id: 'crewai', label: 'CrewAI Agents', icon: Users },
     { id: 'dashboard', label: 'Dashboard', icon: TrendingUp },
+    { id: 'docs', label: 'Doc Monitor', icon: FileText },
     { id: 'vault', label: 'Profit Vault', icon: DollarSign },
   ];
 
@@ -115,7 +119,9 @@ function App() {
           ) : (
             <>
               {activeTab === 'templates' && <AgentTemplates />}
+              {activeTab === 'crewai' && <CrewAIAgents />}
               {activeTab === 'dashboard' && <Dashboard />}
+              {activeTab === 'docs' && <DocumentationMonitor />}
               {activeTab === 'vault' && <ProfitVault />}
             </>
           )}
