@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Pause, Square, AlertTriangle, TrendingUp, TrendingDown } from 'lucide-react';
+import { Play, Pause, Square, AlertTriangle, TrendingUp, TrendingDown, Users, Bot } from 'lucide-react';
 
 export default function AgentCard({ agent, onPause, onResume, onStop, onSelect }) {
   const isRisky = agent.currentPnL < -10 || Math.random() > 0.8; // Simulate risk detection
@@ -36,10 +36,17 @@ export default function AgentCard({ agent, onPause, onResume, onStop, onSelect }
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center space-x-3">
           <div className={`p-2 rounded-lg ${getStatusBg()}`}>
-            {getStatusIcon()}
+            {agent.isCrewAI ? <Users className="w-4 h-4" /> : getStatusIcon()}
           </div>
           <div>
-            <h3 className="text-lg font-semibold">{agent.name}</h3>
+            <div className="flex items-center space-x-2">
+              <h3 className="text-lg font-semibold">{agent.name}</h3>
+              {agent.isCrewAI && (
+                <span className="px-2 py-1 bg-accent/20 text-accent text-xs rounded-full">
+                  CrewAI
+                </span>
+              )}
+            </div>
             <div className="flex items-center space-x-2">
               <span className={`text-sm font-medium ${getStatusColor()}`}>
                 {agent.status.charAt(0).toUpperCase() + agent.status.slice(1)}
@@ -78,6 +85,20 @@ export default function AgentCard({ agent, onPause, onResume, onStop, onSelect }
           <div className="text-xs text-text-muted">Risk</div>
         </div>
       </div>
+
+      {/* Features for CrewAI agents */}
+      {agent.isCrewAI && agent.features && agent.features.length > 0 && (
+        <div className="mb-4">
+          <div className="text-sm text-text-muted mb-2">Features</div>
+          <div className="flex flex-wrap gap-1">
+            {agent.features.slice(0, 3).map((feature, index) => (
+              <span key={index} className="px-2 py-1 bg-primary/10 text-primary text-xs rounded">
+                {feature}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Performance Indicator */}
       <div className="mb-4">
