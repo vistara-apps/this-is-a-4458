@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import crewAIService from '../services/crewAIService';
+import documentationService from '../services/documentationService';
 
 const AgentContext = createContext();
 
@@ -14,6 +16,11 @@ export const AgentProvider = ({ children }) => {
   const [agents, setAgents] = useState([]);
   const [totalProfits, setTotalProfits] = useState(0);
   const [totalFeesPaid, setTotalFeesPaid] = useState(0);
+  const [crewAIIntegration, setCrewAIIntegration] = useState({
+    enabled: false,
+    crews: [],
+    documentationStatus: null
+  });
 
   // Simulate real-time updates
   useEffect(() => {
@@ -52,7 +59,7 @@ export const AgentProvider = ({ children }) => {
     return () => clearInterval(interval);
   }, []);
 
-  const deployAgent = (template, capital, riskSettings) => {
+  const deployAgent = async (template, capital, riskSettings) => {
     const newAgent = {
       id: Date.now().toString(),
       templateType: template.type,
@@ -71,8 +78,30 @@ export const AgentProvider = ({ children }) => {
       trades: [],
       winRate: template.backtestWinRate,
       avgProfitPerTrade: template.avgProfitPerTrade,
-      riskScore: template.riskScore
+      riskScore: template.riskScore,
+      crewAIEnabled: false
     };
+
+    // Optionally create a CrewAI crew for this agent
+    if (crewAIIntegration.enabled) {
+      try {
+        const crew = await crewAIService.createTradingCrew({
+          name: `${template.name} Crew`,
+          strategyType: template.type,
+          agentId: newAgent.id
+        });
+        
+        newAgent.crewAIEnabled = true;
+        newAgent.crewId = crew.id;
+        
+        setCrewAIIntegration(prev => ({
+          ...prev,
+          crews: [...prev.crews, crew]
+        }));
+      } catch (error) {
+        console.error('Failed to create CrewAI crew:', error);
+      }
+    }
 
     setAgents(prev => [...prev, newAgent]);
     return newAgent;
@@ -108,14 +137,46 @@ export const AgentProvider = ({ children }) => {
     );
   };
 
+  // Initialize CrewAI integration
+  const initializeCrewAI = async () => {
+    try {
+      const initialized = await crewAIService.initialize();
+      if (initialized) {
+        setCrewAIIntegration(prev => ({
+          ...prev,
+          enabled: true,
+          documentationStatus: {
+            xLayer: !!documentationService.xLayerDocs,
+            okieFinance: !!documentationService.okieFinanceDocs,
+            lastUpdated: documentationService.lastUpdated
+          }
+        }));
+      }
+    } catch (error) {
+      console.error('Failed to initialize CrewAI:', error);
+    }
+  };
+
+  // Toggle CrewAI integration
+  const toggleCrewAI = () => {
+    if (!crewAIIntegration.enabled) {
+      initializeCrewAI();
+    } else {
+      setCrewAIIntegration(prev => ({ ...prev, enabled: false }));
+    }
+  };
+
   const value = {
     agents,
     totalProfits,
     totalFeesPaid,
+    crewAIIntegration,
     deployAgent,
     pauseAgent,
     resumeAgent,
-    stopAgent
+    stopAgent,
+    initializeCrewAI,
+    toggleCrewAI
   };
 
   return (
