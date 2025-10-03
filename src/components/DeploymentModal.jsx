@@ -3,7 +3,7 @@ import { X, DollarSign, Shield, Settings, CheckCircle } from 'lucide-react';
 import { useAgent } from '../context/AgentContext';
 
 export default function DeploymentModal({ template, onClose }) {
-  const { deployAgent } = useAgent();
+  const { deployAgent, deployVistaraAgent } = useAgent();
   const [step, setStep] = useState(1);
   const [capital, setCapital] = useState(template.minCapital);
   const [riskSettings, setRiskSettings] = useState({
@@ -17,17 +17,32 @@ export default function DeploymentModal({ template, onClose }) {
   const handleDeploy = async () => {
     setIsDeploying(true);
     
-    // Simulate deployment process
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    deployAgent(template, capital, riskSettings);
-    setIsDeploying(false);
-    setDeploymentComplete(true);
-    
-    // Auto close after success
-    setTimeout(() => {
-      onClose();
-    }, 2000);
+    try {
+      if (template.vistaraAgent) {
+        // Deploy Vistara-powered agent
+        await deployVistaraAgent(template.type, {
+          capital,
+          riskSettings,
+          riskScore: template.riskScore
+        });
+      } else {
+        // Deploy traditional agent
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        deployAgent(template, capital, riskSettings);
+      }
+      
+      setIsDeploying(false);
+      setDeploymentComplete(true);
+      
+      // Auto close after success
+      setTimeout(() => {
+        onClose();
+      }, 2000);
+    } catch (error) {
+      console.error('Deployment failed:', error);
+      setIsDeploying(false);
+      // Handle error - could show error message to user
+    }
   };
 
   const canProceed = capital >= template.minCapital;

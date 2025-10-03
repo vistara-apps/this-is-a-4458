@@ -3,6 +3,7 @@ import { useAgent } from '../context/AgentContext';
 import { Play, Pause, Square, AlertTriangle, TrendingUp, TrendingDown, Activity, DollarSign } from 'lucide-react';
 import AgentCard from './AgentCard';
 import RiskMeter from './RiskMeter';
+import VistaraStatus from './VistaraStatus';
 
 export default function Dashboard() {
   const { agents, pauseAgent, resumeAgent, stopAgent } = useAgent();
@@ -107,21 +108,29 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Agents List */}
-      <div className="space-y-4">
-        <h2 className="text-2xl font-semibold">Your Agents</h2>
-        
-        <div className="grid gap-6">
-          {agents.map((agent) => (
-            <AgentCard 
-              key={agent.id} 
-              agent={agent}
-              onPause={() => pauseAgent(agent.id)}
-              onResume={() => resumeAgent(agent.id)}
-              onStop={() => stopAgent(agent.id)}
-              onSelect={() => setSelectedAgent(agent)}
-            />
-          ))}
+      {/* Main Content Grid */}
+      <div className="grid lg:grid-cols-3 gap-8">
+        {/* Agents List */}
+        <div className="lg:col-span-2 space-y-4">
+          <h2 className="text-2xl font-semibold">Your Agents</h2>
+          
+          <div className="grid gap-6">
+            {agents.map((agent) => (
+              <AgentCard 
+                key={agent.id} 
+                agent={agent}
+                onPause={() => pauseAgent(agent.id)}
+                onResume={() => resumeAgent(agent.id)}
+                onStop={() => stopAgent(agent.id)}
+                onSelect={() => setSelectedAgent(agent)}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Vistara Status Sidebar */}
+        <div className="space-y-6">
+          <VistaraStatus />
         </div>
       </div>
 

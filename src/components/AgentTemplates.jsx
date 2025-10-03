@@ -77,6 +77,85 @@ const templates = [
       successRate: 61,
       maxDrawdown: '15.4%'
     }
+  },
+  // New Vistara-powered agents
+  {
+    id: 'xlayer',
+    name: 'X Layer DeFi Agent',
+    type: 'xlayer',
+    description: 'AI-powered trading agent specialized for X Layer blockchain operations',
+    backtestWinRate: 78,
+    avgProfitPerTrade: 3.2,
+    riskScore: 35,
+    minCapital: 200,
+    icon: Bot,
+    color: 'text-primary',
+    bgColor: 'bg-primary/10',
+    features: [
+      'X Layer native integration',
+      'Real-time market analysis',
+      'Advanced risk management',
+      'Multi-strategy execution'
+    ],
+    performance: {
+      '30d': '+24.8%',
+      trades: 156,
+      successRate: 78,
+      maxDrawdown: '3.2%'
+    },
+    vistaraAgent: true
+  },
+  {
+    id: 'okie',
+    name: 'Okie Finance Optimizer',
+    type: 'okie',
+    description: 'Yield farming specialist for Okie Finance protocol optimization',
+    backtestWinRate: 85,
+    avgProfitPerTrade: 4.1,
+    riskScore: 28,
+    minCapital: 500,
+    icon: DollarSign,
+    color: 'text-accent',
+    bgColor: 'bg-accent/10',
+    features: [
+      'Okie Finance integration',
+      'Yield optimization',
+      'Impermanent loss protection',
+      'Auto-compounding'
+    ],
+    performance: {
+      '30d': '+31.5%',
+      trades: 89,
+      successRate: 85,
+      maxDrawdown: '1.8%'
+    },
+    vistaraAgent: true
+  },
+  {
+    id: 'multi',
+    name: 'Multi-Protocol Agent',
+    type: 'multi',
+    description: 'Advanced cross-protocol arbitrage and strategy coordination',
+    backtestWinRate: 82,
+    avgProfitPerTrade: 5.7,
+    riskScore: 42,
+    minCapital: 1000,
+    icon: Target,
+    color: 'text-warning',
+    bgColor: 'bg-warning/10',
+    features: [
+      'Cross-protocol arbitrage',
+      'Multi-chain coordination',
+      'Advanced strategy planning',
+      'Real-time optimization'
+    ],
+    performance: {
+      '30d': '+42.3%',
+      trades: 67,
+      successRate: 82,
+      maxDrawdown: '4.1%'
+    },
+    vistaraAgent: true
   }
 ];
 

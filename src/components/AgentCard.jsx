@@ -1,7 +1,9 @@
-import React from 'react';
-import { Play, Pause, Square, AlertTriangle, TrendingUp, TrendingDown } from 'lucide-react';
+import React, { useState } from 'react';
+import { Play, Pause, Square, AlertTriangle, TrendingUp, TrendingDown, Zap, Bot } from 'lucide-react';
+import StrategyExecutor from './StrategyExecutor';
 
 export default function AgentCard({ agent, onPause, onResume, onStop, onSelect }) {
+  const [showStrategyExecutor, setShowStrategyExecutor] = useState(false);
   const isRisky = agent.currentPnL < -10 || Math.random() > 0.8; // Simulate risk detection
   
   const getStatusIcon = () => {
@@ -39,7 +41,12 @@ export default function AgentCard({ agent, onPause, onResume, onStop, onSelect }
             {getStatusIcon()}
           </div>
           <div>
-            <h3 className="text-lg font-semibold">{agent.name}</h3>
+            <div className="flex items-center space-x-2">
+              <h3 className="text-lg font-semibold">{agent.name}</h3>
+              {agent.vistaraAgent && (
+                <Bot className="w-4 h-4 text-primary" title="Vistara AI Agent" />
+              )}
+            </div>
             <div className="flex items-center space-x-2">
               <span className={`text-sm font-medium ${getStatusColor()}`}>
                 {agent.status.charAt(0).toUpperCase() + agent.status.slice(1)}
@@ -103,9 +110,18 @@ export default function AgentCard({ agent, onPause, onResume, onStop, onSelect }
       <div className="flex space-x-2">
         {agent.status === 'active' && (
           <>
+            {agent.vistaraAgent && (
+              <button
+                onClick={() => setShowStrategyExecutor(true)}
+                className="flex-1 py-2 px-3 bg-primary hover:bg-primary-hover text-white rounded-lg transition-colors text-sm flex items-center justify-center space-x-1"
+              >
+                <Zap className="w-3 h-3" />
+                <span>Execute</span>
+              </button>
+            )}
             <button
               onClick={onPause}
-              className="flex-1 py-2 px-3 bg-warning/20 text-warning hover:bg-warning/30 rounded-lg transition-colors text-sm"
+              className="py-2 px-3 bg-warning/20 text-warning hover:bg-warning/30 rounded-lg transition-colors text-sm"
             >
               Pause
             </button>
@@ -142,6 +158,14 @@ export default function AgentCard({ agent, onPause, onResume, onStop, onSelect }
           Details
         </button>
       </div>
+
+      {/* Strategy Executor Modal */}
+      {showStrategyExecutor && (
+        <StrategyExecutor
+          agent={agent}
+          onClose={() => setShowStrategyExecutor(false)}
+        />
+      )}
     </div>
   );
 }
